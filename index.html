@@ -105,7 +105,7 @@ footer a{color:var(--accent)}
   <p class="lead" id="lead"></p>
   <div class="tabs" role="group" aria-label="機種カテゴリ">
     <button class="tab" id="tabIphone" aria-pressed="true">iPhone（40機種）</button>
-    <button class="tab" id="tabIpad" aria-pressed="false">iPad（31機種）</button>
+    <button class="tab" id="tabIpad" aria-pressed="false">iPad（34機種）</button>
   </div>
 
   <div class="slots" id="slots"></div>
@@ -141,7 +141,7 @@ footer a{color:var(--accent)}
       <a href="https://www.apple.com/jp/ipad/compare/" target="_blank" rel="noopener">Apple公式「iPadを比較する」</a>・
       <a href="https://support.apple.com/ja-jp/guide/ipad/ipad213a25b2/ipados" target="_blank" rel="noopener">iPadOS 27 対応機種（Apple）</a>
     </p>
-    <p>iPadは2018年以降の31機種（無印第6世代・mini第5世代・Air第3世代・Pro 2018年モデルから現行モデルまで）。重さ・本体サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間です（Cellularモデルは最大9時間）。対応iPadOSは2026年12月17日時点で入れられる最新版です。iPadの情報確認日：2026年12月17日。</p>
+    <p>iPadは2015年以降の34機種（iPad mini 4・9.7インチiPad Pro・無印第5世代から現行モデルまで）。重さ・本体サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間です（Cellularモデルは最大9時間）。対応iPadOSは2026年12月17日時点で入れられる最新版です。iPadの情報確認日：2026年12月17日。</p>
     <p>無印 iPhone 18 / 18e / Air 2 は2026年12月15日時点で未発売（2027年春見込み）のため収録していません。</p>
   </footer>
 </div>
@@ -209,6 +209,9 @@ battery:r[17],batteryH:r[18],wireless:r[19],g5:r[20],ai:r[21],ios:r[22],inch:r[2
 /* iPadデータ: iPhoneと同じ列順（防水・ワイヤレス・5Gの列は空）＋末尾に [Pencil, キーボード, スピーカー, 型番]。型番はApple公式「iPadのモデルを識別する」（2026年12月18日確認、中国本土限定モデルは除く）。
    重さ・サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間 */
 var IPAD_D=[
+["iPad mini 4","mini","2015年9月","7.9インチ","LCD（液晶）","2,048×1,536","60Hz","A8","16 / 32 / 64 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","203.2×134.8×6.1mm",299,"最大10時間",10,"","","非対応","iPadOS 15",7.9,203.2,134.8,"非対応","Bluetoothキーボードのみ","2スピーカー","A1538（Wi-Fi）／A1550（Cellular）"],
+["9.7インチiPad Pro","Pro 9.7","2016年3月","9.7インチ","LCD（液晶・P3広色域）","2,048×1,536","60Hz","A9X","32 / 128 / 256GB","12MP シングル","5MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","240.0×169.5×6.1mm",437,"最大10時間",10,"","","非対応","iPadOS 16",9.7,240,169.5,"Apple Pencil（第1世代）","Smart Keyboard","4スピーカー","A1673（Wi-Fi）／A1674・A1675（Cellular）"],
+["iPad（第5世代）","無印","2017年3月","9.7インチ","LCD（液晶・非ラミネート）","2,048×1,536","60Hz","A9","32 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","240.0×169.5×7.5mm",469,"最大10時間",10,"","","非対応","iPadOS 16",9.7,240,169.5,"非対応","Bluetoothキーボードのみ","2スピーカー","A1822（Wi-Fi）／A1823（Cellular）"],
 ["iPad（第6世代）","無印","2018年3月","9.7インチ","LCD（液晶・非ラミネート）","2,048×1,536","60Hz","A10 Fusion","32 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","240.0×169.5×7.5mm",469,"最大10時間",10,"","","非対応","iPadOS 17",9.7,240,169.5,"Apple Pencil（第1世代）","Bluetoothキーボードのみ","2スピーカー","A1893（Wi-Fi）／A1954（Cellular）"],
 ["11インチiPad Pro（第1世代）","Pro 11","2018年11月","11インチ","LCD（液晶）","2,388×1,668","最大120Hz ProMotion","A12X Bionic","64 / 256 / 512GB / 1TB","12MP シングル","7MP TrueDepth","Face ID（顔）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","247.6×178.5×5.9mm",468,"最大10時間",10,"","","非対応","iPadOS 26",11,247.6,178.5,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー","A1980（Wi-Fi）／A2013・A1934（Cellular）"],
 ["12.9インチiPad Pro（第3世代）","Pro 12.9・13","2018年11月","12.9インチ","LCD（液晶）","2,732×2,048","最大120Hz ProMotion","A12X Bionic","64 / 256 / 512GB / 1TB","12MP シングル","7MP TrueDepth","Face ID（顔）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","280.6×214.9×5.9mm",631,"最大10時間",10,"","","非対応","iPadOS 26",12.9,280.6,214.9,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー","A1876（Wi-Fi）／A2014・A1895（Cellular）"],
@@ -300,9 +303,9 @@ var DATA={
    selected:[byNameIn(MODELS,"iPhone 12"),byNameIn(MODELS,"iPhone 17")],third:"iPhone 18 Pro",
    lead:'iPhone 8 から最新の iPhone 18 Pro / Duo まで<b>全40機種</b>。機種をタップして選び替えると、<b>違いのある行が黄色</b>で分かります。接客でそのまま見せて説明できます。',
    sizeNote:"本体の縦横を同じ縮尺で描いています（折りたたみ Duo は閉じた状態）。"},
- ipad:{models:MODELS_IPAD,rows:ROWS_IPAD,gens:["すべて","無印","mini","Air","Pro 11","Pro 12.9・13"],
+ ipad:{models:MODELS_IPAD,rows:ROWS_IPAD,gens:["すべて","無印","mini","Air","Pro 9.7","Pro 11","Pro 12.9・13"],
    selected:[byNameIn(MODELS_IPAD,"iPad（第9世代）"),byNameIn(MODELS_IPAD,"11インチiPad Air（M4）")],third:"iPad mini（A20 Pro）",
-   lead:'2018年の iPad（第6世代）から最新の iPad mini（A20 Pro）まで<b>全31機種</b>（無印・mini・Air・Pro）。機種をタップして選び替えると、<b>違いのある行が黄色</b>で分かります。Apple Pencil の世代違いにもご注意ください。',
+   lead:'2015年の iPad mini 4 から最新の iPad mini（A20 Pro）まで<b>全34機種</b>（無印・mini・Air・Pro）。機種をタップして選び替えると、<b>違いのある行が黄色</b>で分かります。Apple Pencil の世代違いにもご注意ください。',
    sizeNote:"本体の縦横を同じ縮尺で描いています（Wi-Fiモデル）。"}
 };
 var ROWS=DATA.iphone.rows, GENS=DATA.iphone.gens;
