@@ -45,8 +45,23 @@ h1{font-size:26px;margin:6px 0 4px;letter-spacing:.01em}
 .sizeviz p{font-size:12.5px;color:var(--sub);margin:0 0 12px}
 .phones{display:flex;align-items:flex-end;gap:28px;justify-content:center;min-height:190px}
 .phonebox{text-align:center}
-.phone{margin:0 auto;border:2.5px solid var(--ink);border-radius:14px;background:var(--chip);position:relative}
-.phone::after{content:"";position:absolute;left:50%;top:5px;transform:translateX(-50%);width:34%;height:5px;border-radius:3px;background:var(--sub);opacity:.55}
+.phone{margin:0 auto;border:2.5px solid var(--ink);border-radius:14px;background:#2b3038;position:relative;overflow:hidden}
+.phone .screen{position:absolute;background:linear-gradient(160deg,#dbe9f7,#b9d2ee 55%,#e8f1fa);overflow:hidden}
+.phone.island,.phone.notch{border-radius:16px}
+.phone.island .screen,.phone.notch .screen{inset:3px;border-radius:13px}
+.phone.island .island{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:34%;height:9px;border-radius:5px;background:#101216}
+.phone.island .island::after{content:"";position:absolute;right:5px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:#334155;box-shadow:inset 0 0 1px #7dd3fc}
+.phone.notch .notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:52%;height:10px;border-radius:0 0 7px 7px;background:#2b3038}
+.phone.notch.narrow .notch{width:42%}
+.phone.notch .notch::after{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:34%;height:3px;border-radius:2px;background:#565f6b}
+.phone.home{border-radius:11px;background:#f4f6f8}
+.phone.home .screen{left:5px;right:5px;top:15%;bottom:15%;border:1px solid #c3ccd6}
+.phone.home .speaker{position:absolute;left:50%;top:6.5%;transform:translateX(-50%);width:26%;height:3px;border-radius:2px;background:#9aa5b1}
+.phone.home .homebtn{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;border:1.5px solid #9aa5b1;background:#fff}
+.phone.fold{border-radius:12px}
+.phone.fold .screen{inset:3px;border-radius:9px}
+.phone.fold .punch{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#101216}
+.phone.fold .hinge{position:absolute;top:0;bottom:0;right:5px;width:2px;background:rgba(20,24,29,.45)}
 .phonebox .plabel{font-size:12.5px;font-weight:700;margin-top:8px;line-height:1.4}
 .phonebox .plabel span{display:block;font-weight:400;color:var(--sub);font-size:11.5px}
 /* controls */
@@ -94,7 +109,7 @@ tr.diff th.rowhead{background:var(--diff);color:var(--diff-ink)}
 .tab{flex:1;border:none;background:none;border-radius:11px;padding:10px 8px;font-weight:800;font-size:16px;color:var(--sub)}
 .tab[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .phone.ipad{border-radius:10px}
-.phone.ipad::after{display:none}
+.phone.ipad .screen{inset:5px;border-radius:6px}
 footer{margin-top:22px;font-size:12.5px;color:var(--sub);line-height:1.8}
 footer a{color:var(--accent)}
 </style>
@@ -141,7 +156,7 @@ footer a{color:var(--accent)}
       <a href="https://www.apple.com/jp/ipad/compare/" target="_blank" rel="noopener">Apple公式「iPadを比較する」</a>・
       <a href="https://support.apple.com/ja-jp/guide/ipad/ipad213a25b2/ipados" target="_blank" rel="noopener">iPadOS 27 対応機種（Apple）</a>
     </p>
-    <p>iPadは2015年以降の34機種（iPad mini 4・9.7インチiPad Pro・無印第5世代から現行モデルまで）。重さ・本体サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間です（Cellularモデルは最大9時間）。対応iPadOSは2026年12月17日時点で入れられる最新版です。iPadの情報確認日：2026年12月17日。</p>
+    <p>iPadは2015年以降の34機種（iPad mini（第4世代）・9.7インチiPad Pro・無印第5世代から現行モデルまで）。重さ・本体サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間です（Cellularモデルは最大9時間）。対応iPadOSは2026年12月17日時点で入れられる最新版です。iPadの情報確認日：2026年12月17日。</p>
     <p>無印 iPhone 18 / 18e / Air 2 は2026年12月15日時点で未発売（2027年春見込み）のため収録していません。</p>
   </footer>
 </div>
@@ -209,7 +224,7 @@ battery:r[17],batteryH:r[18],wireless:r[19],g5:r[20],ai:r[21],ios:r[22],inch:r[2
 /* iPadデータ: iPhoneと同じ列順（防水・ワイヤレス・5Gの列は空）＋末尾に [Pencil, キーボード, スピーカー, 型番]。型番はApple公式「iPadのモデルを識別する」（2026年12月18日確認、中国本土限定モデルは除く）。
    重さ・サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間 */
 var IPAD_D=[
-["iPad mini 4","mini","2015年9月","7.9インチ","LCD（液晶）","2,048×1,536","60Hz","A8","16 / 32 / 64 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","203.2×134.8×6.1mm",299,"最大10時間",10,"","","非対応","iPadOS 15",7.9,203.2,134.8,"非対応","Bluetoothキーボードのみ","2スピーカー","A1538（Wi-Fi）／A1550（Cellular）"],
+["iPad mini（第4世代）","mini","2015年9月","7.9インチ","LCD（液晶）","2,048×1,536","60Hz","A8","16 / 32 / 64 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","203.2×134.8×6.1mm",299,"最大10時間",10,"","","非対応","iPadOS 15",7.9,203.2,134.8,"非対応","Bluetoothキーボードのみ","2スピーカー","A1538（Wi-Fi）／A1550（Cellular）"],
 ["9.7インチiPad Pro","Pro 9.7","2016年3月","9.7インチ","LCD（液晶・P3広色域）","2,048×1,536","60Hz","A9X","32 / 128 / 256GB","12MP シングル","5MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","240.0×169.5×6.1mm",437,"最大10時間",10,"","","非対応","iPadOS 16",9.7,240,169.5,"Apple Pencil（第1世代）","Smart Keyboard","4スピーカー","A1673（Wi-Fi）／A1674・A1675（Cellular）"],
 ["iPad（第5世代）","無印","2017年3月","9.7インチ","LCD（液晶・非ラミネート）","2,048×1,536","60Hz","A9","32 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","240.0×169.5×7.5mm",469,"最大10時間",10,"","","非対応","iPadOS 16",9.7,240,169.5,"非対応","Bluetoothキーボードのみ","2スピーカー","A1822（Wi-Fi）／A1823（Cellular）"],
 ["iPad（第6世代）","無印","2018年3月","9.7インチ","LCD（液晶・非ラミネート）","2,048×1,536","60Hz","A10 Fusion","32 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","240.0×169.5×7.5mm",469,"最大10時間",10,"","","非対応","iPadOS 17",9.7,240,169.5,"Apple Pencil（第1世代）","Bluetoothキーボードのみ","2スピーカー","A1893（Wi-Fi）／A1954（Cellular）"],
@@ -305,7 +320,7 @@ var DATA={
    sizeNote:"本体の縦横を同じ縮尺で描いています（折りたたみ Duo は閉じた状態）。"},
  ipad:{models:MODELS_IPAD,rows:ROWS_IPAD,gens:["すべて","無印","mini","Air","Pro 9.7","Pro 11","Pro 12.9・13"],
    selected:[byNameIn(MODELS_IPAD,"iPad（第9世代）"),byNameIn(MODELS_IPAD,"11インチiPad Air（M4）")],third:"iPad mini（A20 Pro）",
-   lead:'2015年の iPad mini 4 から最新の iPad mini（A20 Pro）まで<b>全34機種</b>（無印・mini・Air・Pro）。機種をタップして選び替えると、<b>違いのある行が黄色</b>で分かります。Apple Pencil の世代違いにもご注意ください。',
+   lead:'2015年の iPad mini（第4世代） から最新の iPad mini（A20 Pro）まで<b>全34機種</b>（無印・mini・Air・Pro）。機種をタップして選び替えると、<b>違いのある行が黄色</b>で分かります。Apple Pencil の世代違いにもご注意ください。',
    sizeNote:"本体の縦横を同じ縮尺で描いています（Wi-Fiモデル）。"}
 };
 var ROWS=DATA.iphone.rows, GENS=DATA.iphone.gens;
@@ -368,11 +383,32 @@ function renderSummary(){
     '<p class="none">同じ機種が選ばれています。別の機種を選ぶと違いがここに出ます。</p>';
 }
 
+/* iPhone前面タイプ判定表（全40機種）:
+   home（ホームボタン）= 8 / 8 Plus / SE第2世代 / SE第3世代（4機種）
+   notch（ノッチ）= X / XS / XS Max / XR / 11系3 / 12系4 / 13系4 / 14 / 14 Plus / 16e / 17e（19機種。13系以降と16e・17eは細いノッチ）
+   island（Dynamic Island）= 14 Pro / 14 Pro Max / 15系4 / 16系（16e除く4）/ 17 / Air / 17 Pro / 17 Pro Max / 18 Pro / 18 Pro Max（16機種）
+   fold（折りたたみ・閉じた外側画面）= Duo（1機種） */
+function frontType(m){
+  if(/Duo/.test(m.name))return "fold";
+  if(/^iPhone (8|SE)/.test(m.name))return "home";
+  if(/^iPhone (14 Pro|15|16(?!e)|17(?!e)|Air|18)/.test(m.name))return "island";
+  return "notch";
+}
+function phoneInner(m){
+  if(CAT==="ipad")return '<div class="screen"></div>';
+  var t=frontType(m);
+  if(t==="home")return '<div class="screen"></div><div class="speaker"></div><div class="homebtn"></div>';
+  if(t==="island")return '<div class="screen"><div class="island"></div></div>';
+  if(t==="fold")return '<div class="screen"><div class="punch"></div></div><div class="hinge"></div>';
+  return '<div class="screen"><div class="notch"></div></div>';
+}
 function renderPhones(){
   var maxH=Math.max.apply(null,selected.map(function(m){return m.h;}));
   var scale=168/maxH;
   document.getElementById("phones").innerHTML=selected.map(function(m){
-    return '<div class="phonebox"><div class="phone'+(CAT==="ipad"?" ipad":"")+'" style="width:'+Math.round(m.w*scale)+'px;height:'+Math.round(m.h*scale)+'px"></div>'+
+    var cls=CAT==="ipad"?" ipad":" "+frontType(m)+
+      (frontType(m)==="notch"&&/^iPhone (13|14(?! Pro)|16e|17e)/.test(m.name)?" narrow":"");
+    return '<div class="phonebox"><div class="phone'+cls+'" style="width:'+Math.round(m.w*scale)+'px;height:'+Math.round(m.h*scale)+'px">'+phoneInner(m)+'</div>'+
       '<div class="plabel">'+esc(m.name)+'<span>'+esc(m.screen)+'・'+m.weight+'g</span></div></div>';
   }).join("");
 }
@@ -426,7 +462,10 @@ function renderList(){
   var items=MODELS.filter(function(m){
     if(filterGen!=="すべて"&&m.gen!==filterGen)return false;
     if(!q)return true;
-    return m.name.toLowerCase().replace(/\s+/g,"").indexOf(q)>=0;
+    var nm=m.name.toLowerCase().replace(/\s+/g,"");
+    /* 「iPad mini（第4世代）」を「mini4」でも検索できるよう世代表記の別名も照合 */
+    var alias=nm.replace(/（第(\d+)世代）/g,"$1");
+    return nm.indexOf(q)>=0||alias.indexOf(q)>=0;
   }).slice().reverse();
   document.getElementById("list").innerHTML=items.length?items.map(function(m){
     var sel=selected[activeSlot]===m;
