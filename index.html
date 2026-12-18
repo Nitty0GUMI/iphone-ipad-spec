@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>iPhone・iPad スペック比較表</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --card:#ffffff; --ink:#14181d; --sub:#5b6572; --line:#dde3ea;
+  --accent:#0066cc; --accent-soft:#e8f2fc; --diff:#fff4d6; --diff-ink:#7a5a00;
+  --good:#0a7d42; --bad:#b3261e; --chip:#eef1f5;
+}
+html{background:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:26px;margin:6px 0 4px;letter-spacing:.01em}
+.lead{color:var(--sub);font-size:14px;line-height:1.6;margin:0 0 16px}
+.lead b{color:var(--ink)}
+/* slots */
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slots.three{grid-template-columns:1fr 1fr 1fr}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:left;color:var(--ink);width:100%}
+.slot:active{border-color:var(--accent)}
+.slot .tag{font-size:12px;color:var(--accent);font-weight:700}
+.slot .name{font-size:19px;font-weight:800;line-height:1.25;margin:2px 0}
+.slot .meta{font-size:12.5px;color:var(--sub);line-height:1.5}
+.slot .change{font-size:12.5px;color:var(--accent);font-weight:700;margin-top:6px}
+.addbtn{margin-top:10px;width:100%;background:var(--card);border:1.5px dashed var(--line);border-radius:14px;color:var(--accent);font-weight:700;font-size:15px}
+@media(max-width:560px){.slots.three{grid-template-columns:1fr 1fr 1fr;gap:7px}.slot{padding:9px}.slot .name{font-size:15px}.slot .meta{display:none}}
+/* summary */
+.summary{background:var(--accent-soft);border-radius:16px;padding:14px 16px;margin:16px 0}
+.summary h2{font-size:16px;margin:0 0 8px}
+.summary ul{margin:0;padding-left:20px;font-size:15.5px;line-height:1.75}
+.summary .none{font-size:15px;color:var(--sub)}
+/* size visual */
+.sizeviz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.sizeviz h2{font-size:15px;margin:0 0 4px}
+.sizeviz p{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+.phones{display:flex;align-items:flex-end;gap:28px;justify-content:center;min-height:190px}
+.phonebox{text-align:center}
+.phone{margin:0 auto;border:2.5px solid var(--ink);border-radius:14px;background:var(--chip);position:relative}
+.phone::after{content:"";position:absolute;left:50%;top:5px;transform:translateX(-50%);width:34%;height:5px;border-radius:3px;background:var(--sub);opacity:.55}
+.phonebox .plabel{font-size:12.5px;font-weight:700;margin-top:8px;line-height:1.4}
+.phonebox .plabel span{display:block;font-weight:400;color:var(--sub);font-size:11.5px}
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.controls .sp{flex:1}
+.toggle{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--ink)}
+.toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{font-size:12.5px;color:var(--sub)}
+.legend i{display:inline-block;width:14px;height:14px;background:var(--diff);border:1px solid var(--line);border-radius:4px;vertical-align:-2px;margin-right:4px}
+/* table */
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55;word-break:break-word}
+thead th{position:sticky;top:0;background:var(--card);z-index:2;font-size:16px;border-bottom:2px solid var(--line)}
+thead th small{display:block;font-weight:400;color:var(--sub);font-size:12px;margin-top:2px}
+th.rowhead{width:26%;font-size:13.5px;color:var(--sub);font-weight:700;background:var(--chip)}
+th.rowhead small{display:block;font-weight:400;font-size:11.5px;line-height:1.45;margin-top:3px}
+tr.diff td{background:var(--diff)}
+tr.diff th.rowhead{background:var(--diff);color:var(--diff-ink)}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.badge.best{background:var(--good);color:#fff}
+.yes{color:var(--good);font-weight:700}.no{color:var(--sub)}
+@media(max-width:560px){th,td{padding:10px 7px;font-size:13.5px}thead th{font-size:14px}th.rowhead{width:24%;font-size:12px}}
+/* picker sheet */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50}
+.overlay.open{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;background:var(--card);border-radius:20px 20px 0 0;
+  display:flex;flex-direction:column;padding:16px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:700px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:620px;bottom:24px;border-radius:20px}}
+.sheet h2{font-size:18px;margin:0 0 10px}
+.search{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.fchip{background:var(--chip);border:1.5px solid transparent;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;color:var(--ink);min-height:38px}
+.fchip[aria-pressed="true"]{background:var(--accent);color:#fff}
+.list{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mitem{display:flex;width:100%;align-items:center;gap:10px;background:none;border:none;border-bottom:1px solid var(--line);
+  padding:13px 4px;text-align:left;color:var(--ink);min-height:56px}
+.mitem .mn{font-size:16.5px;font-weight:700}
+.mitem .mm{font-size:12.5px;color:var(--sub)}
+.mitem .yr{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
+.mitem.sel{background:var(--accent-soft)}
+.closebtn{margin-top:12px;width:100%;background:var(--chip);border:none;border-radius:12px;font-weight:700;color:var(--ink)}
+/* category tabs */
+.tabs{display:flex;background:var(--chip);border-radius:14px;padding:4px;gap:4px;margin:0 0 14px}
+.tab{flex:1;border:none;background:none;border-radius:11px;padding:10px 8px;font-weight:800;font-size:16px;color:var(--sub)}
+.tab[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.phone.ipad{border-radius:10px}
+.phone.ipad::after{display:none}
+footer{margin-top:22px;font-size:12.5px;color:var(--sub);line-height:1.8}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>iPhone・iPad スペック比較表</h1>
+  <p class="lead" id="lead"></p>
+  <div class="tabs" role="group" aria-label="機種カテゴリ">
+    <button class="tab" id="tabIphone" aria-pressed="true">iPhone（40機種）</button>
+    <button class="tab" id="tabIpad" aria-pressed="false">iPad（31機種）</button>
+  </div>
+
+  <div class="slots" id="slots"></div>
+  <button class="addbtn" id="addBtn">＋ 3台目を追加して比べる</button>
+
+  <section class="summary" aria-live="polite">
+    <h2>ひとことで言うと（主な違い）</h2>
+    <div id="summaryBody"></div>
+  </section>
+
+  <section class="sizeviz">
+    <h2>大きさのイメージ</h2>
+    <p id="sizeNote">本体の縦横を同じ縮尺で描いています（折りたたみ Duo は閉じた状態）。</p>
+    <div class="phones" id="phones"></div>
+  </section>
+
+  <div class="controls">
+    <span class="legend"><i></i>黄色＝機種で違うところ</span>
+    <span class="sp"></span>
+    <button class="toggle" id="diffOnly" aria-pressed="false">違いだけ表示</button>
+  </div>
+
+  <div class="tablewrap"><table id="tbl"></table></div>
+
+  <footer>
+    <p><b>情報確認日：2026年12月15日</b>／出典：Apple公式技術仕様ほか。日本モデルの仕様を基準にしています（SIM・バッテリー公称値など）。バッテリーはApple公式の「ビデオ再生」最大時間です（容量mAhは公式非公開のため載せていません）。RAMも公式非公開のため載せていません。価格は変動するため載せていません。防水防塵は実験室での試験条件による等級で、永続的な性能ではありません。対応iOSは2026年12月15日時点で入れられる最新版です。</p>
+    <p>出典リンク：
+      <a href="https://www.apple.com/jp/iphone-18-pro/specs/" target="_blank" rel="noopener">iPhone 18 Pro 仕様（Apple）</a>・
+      <a href="https://support.apple.com/148588" target="_blank" rel="noopener">iPhone Duo 技術仕様（Apple）</a>・
+      <a href="https://www.apple.com/jp/iphone-air/specs/" target="_blank" rel="noopener">iPhone Air 仕様（Apple）</a>・
+      <a href="https://www.apple.com/jp/iphone/compare/?modelList=iphone-17,iphone-17e" target="_blank" rel="noopener">Apple公式「iPhoneを比較する」</a>・
+      <a href="https://www.itmedia.co.jp/pcuser/articles/2606/09/news059.html" target="_blank" rel="noopener">iOS 27 対応機種（ITmedia）</a>・
+      <a href="https://www.apple.com/jp/ipad/compare/" target="_blank" rel="noopener">Apple公式「iPadを比較する」</a>・
+      <a href="https://support.apple.com/ja-jp/guide/ipad/ipad213a25b2/ipados" target="_blank" rel="noopener">iPadOS 27 対応機種（Apple）</a>
+    </p>
+    <p>iPadは2018年以降の31機種（無印第6世代・mini第5世代・Air第3世代・Pro 2018年モデルから現行モデルまで）。重さ・本体サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間です（Cellularモデルは最大9時間）。対応iPadOSは2026年12月17日時点で入れられる最新版です。iPadの情報確認日：2026年12月17日。</p>
+    <p>無印 iPhone 18 / 18e / Air 2 は2026年12月15日時点で未発売（2027年春見込み）のため収録していません。</p>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="機種を選ぶ">
+  <div class="sheet">
+    <h2 id="sheetTitle">機種を選ぶ</h2>
+    <input class="search" id="search" type="search" placeholder="機種名で検索（例：12、SE、Pro Max）" autocomplete="off">
+    <div class="filters" id="filters"></div>
+    <div class="list" id="list"></div>
+    <button class="closebtn" id="closeBtn">閉じる</button>
+  </div>
+</div>
+
+<script>
+/* データ: [名前, 世代, 日本発売日, 画面, 画面種類, 解像度, リフレッシュ, チップ, 容量, 背面カメラ, 前面カメラ,
+   生体認証, 端子, SIM(日本), 防水防塵, 本体サイズ HxWxD mm, 重さg, ビデオ再生h(表示), ビデオ再生h(数値),
+   ワイヤレス充電, 5G, Apple Intelligence, 最新iOS, 画面インチ(数値), 本体H, 本体W] */
+var D=[
+["iPhone 8","8・X","2017年9月22日","4.7インチ","LCD（液晶）","1,334×750","60Hz","A11 Bionic","64 / 256GB","12MP シングル","7MP","Touch ID（指紋）","Lightning","nano-SIM","IP67（水深1m・30分）","138.4×67.3×7.3mm",148,"最大13時間",13,"Qi 最大7.5W","非対応","非対応","iOS 16",4.7,138.4,67.3],
+["iPhone 8 Plus","8・X","2017年9月22日","5.5インチ","LCD（液晶）","1,920×1,080","60Hz","A11 Bionic","64 / 256GB","12MP 広角＋望遠2倍","7MP","Touch ID（指紋）","Lightning","nano-SIM","IP67（水深1m・30分）","158.4×78.1×7.5mm",202,"最大14時間",14,"Qi 最大7.5W","非対応","非対応","iOS 16",5.5,158.4,78.1],
+["iPhone X","8・X","2017年11月3日","5.8インチ","OLED（有機EL）","2,436×1,125","60Hz","A11 Bionic","64 / 256GB","12MP 広角＋望遠2倍","7MP","Face ID（顔）","Lightning","nano-SIM","IP67（水深1m・30分）","143.6×70.9×7.7mm",174,"最大13時間",13,"Qi 最大7.5W","非対応","非対応","iOS 16",5.8,143.6,70.9],
+["iPhone XS","XS・XR","2018年9月21日","5.8インチ","OLED（有機EL）","2,436×1,125","60Hz","A12 Bionic","64 / 256 / 512GB","12MP 広角＋望遠2倍","7MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深2m・30分）","143.6×70.9×7.7mm",177,"最大14時間",14,"Qi 最大7.5W","非対応","非対応","iOS 18",5.8,143.6,70.9],
+["iPhone XS Max","XS・XR","2018年9月21日","6.5インチ","OLED（有機EL）","2,688×1,242","60Hz","A12 Bionic","64 / 256 / 512GB","12MP 広角＋望遠2倍","7MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深2m・30分）","157.5×77.4×7.7mm",208,"最大15時間",15,"Qi 最大7.5W","非対応","非対応","iOS 18",6.5,157.5,77.4],
+["iPhone XR","XS・XR","2018年10月26日","6.1インチ","LCD（液晶）","1,792×828","60Hz","A12 Bionic","64 / 128 / 256GB","12MP シングル","7MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP67（水深1m・30分）","150.9×75.7×8.3mm",194,"最大16時間",16,"Qi 最大7.5W","非対応","非対応","iOS 18",6.1,150.9,75.7],
+["iPhone 11","11","2019年9月20日","6.1インチ","LCD（液晶）","1,792×828","60Hz","A13 Bionic","64 / 128 / 256GB","12MP 広角＋超広角","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深2m・30分）","150.9×75.7×8.3mm",194,"最大17時間",17,"Qi 最大7.5W","非対応","非対応","iOS 27",6.1,150.9,75.7],
+["iPhone 11 Pro","11","2019年9月20日","5.8インチ","OLED（有機EL）","2,436×1,125","60Hz","A13 Bionic","64 / 256 / 512GB","12MP 広角＋超広角＋望遠2倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深4m・30分）","144.0×71.4×8.1mm",188,"最大18時間",18,"Qi 最大7.5W","非対応","非対応","iOS 27",5.8,144,71.4],
+["iPhone 11 Pro Max","11","2019年9月20日","6.5インチ","OLED（有機EL）","2,688×1,242","60Hz","A13 Bionic","64 / 256 / 512GB","12MP 広角＋超広角＋望遠2倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深4m・30分）","158.0×77.8×8.1mm",226,"最大20時間",20,"Qi 最大7.5W","非対応","非対応","iOS 27",6.5,158,77.8],
+["iPhone SE（第2世代）","SE","2020年4月24日","4.7インチ","LCD（液晶）","1,334×750","60Hz","A13 Bionic","64 / 128 / 256GB","12MP シングル","7MP","Touch ID（指紋）","Lightning","nano-SIM＋eSIM","IP67（水深1m・30分）","138.4×67.3×7.3mm",148,"最大13時間",13,"Qi 最大7.5W","非対応","非対応","iOS 27",4.7,138.4,67.3],
+["iPhone 12 mini","12","2020年11月13日","5.4インチ","OLED（有機EL）","2,340×1,080","60Hz","A14 Bionic","64 / 128 / 256GB","12MP 広角＋超広角","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","131.5×64.2×7.4mm",133,"最大15時間",15,"MagSafe 最大15W","対応","非対応","iOS 27",5.4,131.5,64.2],
+["iPhone 12","12","2020年10月23日","6.1インチ","OLED（有機EL）","2,532×1,170","60Hz","A14 Bionic","64 / 128 / 256GB","12MP 広角＋超広角","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","146.7×71.5×7.4mm",162,"最大17時間",17,"MagSafe 最大15W","対応","非対応","iOS 27",6.1,146.7,71.5],
+["iPhone 12 Pro","12","2020年10月23日","6.1インチ","OLED（有機EL）","2,532×1,170","60Hz","A14 Bionic","128 / 256 / 512GB","12MP 広角＋超広角＋望遠2倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","146.7×71.5×7.4mm",187,"最大17時間",17,"MagSafe 最大15W","対応","非対応","iOS 27",6.1,146.7,71.5],
+["iPhone 12 Pro Max","12","2020年11月13日","6.7インチ","OLED（有機EL）","2,778×1,284","60Hz","A14 Bionic","128 / 256 / 512GB","12MP 広角＋超広角＋望遠2.5倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","160.8×78.1×7.4mm",226,"最大20時間",20,"MagSafe 最大15W","対応","非対応","iOS 27",6.7,160.8,78.1],
+["iPhone 13 mini","13","2021年9月24日","5.4インチ","OLED（有機EL）","2,340×1,080","60Hz","A15 Bionic","128 / 256 / 512GB","12MP 広角＋超広角","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","131.5×64.2×7.65mm",140,"最大17時間",17,"MagSafe 最大15W","対応","非対応","iOS 27",5.4,131.5,64.2],
+["iPhone 13","13","2021年9月24日","6.1インチ","OLED（有機EL）","2,532×1,170","60Hz","A15 Bionic","128 / 256 / 512GB","12MP 広角＋超広角","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","146.7×71.5×7.65mm",173,"最大19時間",19,"MagSafe 最大15W","対応","非対応","iOS 27",6.1,146.7,71.5],
+["iPhone 13 Pro","13","2021年9月24日","6.1インチ","OLED（有機EL）","2,532×1,170","最大120Hz ProMotion","A15 Bionic","128 / 256 / 512GB / 1TB","12MP 広角＋超広角＋望遠3倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","146.7×71.5×7.65mm",203,"最大22時間",22,"MagSafe 最大15W","対応","非対応","iOS 27",6.1,146.7,71.5],
+["iPhone 13 Pro Max","13","2021年9月24日","6.7インチ","OLED（有機EL）","2,778×1,284","最大120Hz ProMotion","A15 Bionic","128 / 256 / 512GB / 1TB","12MP 広角＋超広角＋望遠3倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","160.8×78.1×7.65mm",238,"最大28時間",28,"MagSafe 最大15W","対応","非対応","iOS 27",6.7,160.8,78.1],
+["iPhone SE（第3世代）","SE","2022年3月18日","4.7インチ","LCD（液晶）","1,334×750","60Hz","A15 Bionic","64 / 128 / 256GB","12MP シングル","7MP","Touch ID（指紋）","Lightning","nano-SIM＋eSIM","IP67（水深1m・30分）","138.4×67.3×7.3mm",144,"最大15時間",15,"Qi 最大7.5W","対応","非対応","iOS 27",4.7,138.4,67.3],
+["iPhone 14","14","2022年9月16日","6.1インチ","OLED（有機EL）","2,532×1,170","60Hz","A15 Bionic","128 / 256 / 512GB","12MP 広角＋超広角","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","146.7×71.5×7.8mm",172,"最大20時間",20,"MagSafe 最大15W","対応","非対応","iOS 27",6.1,146.7,71.5],
+["iPhone 14 Plus","14","2022年10月7日","6.7インチ","OLED（有機EL）","2,778×1,284","60Hz","A15 Bionic","128 / 256 / 512GB","12MP 広角＋超広角","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","160.8×78.1×7.8mm",203,"最大26時間",26,"MagSafe 最大15W","対応","非対応","iOS 27",6.7,160.8,78.1],
+["iPhone 14 Pro","14","2022年9月16日","6.1インチ","OLED（有機EL）","2,556×1,179","最大120Hz ProMotion","A16 Bionic","128 / 256 / 512GB / 1TB","48MP 広角＋12MP超広角＋12MP望遠3倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","147.5×71.5×7.85mm",206,"最大23時間",23,"MagSafe 最大15W","対応","非対応","iOS 27",6.1,147.5,71.5],
+["iPhone 14 Pro Max","14","2022年9月16日","6.7インチ","OLED（有機EL）","2,796×1,290","最大120Hz ProMotion","A16 Bionic","128 / 256 / 512GB / 1TB","48MP 広角＋12MP超広角＋12MP望遠3倍","12MP","Face ID（顔）","Lightning","nano-SIM＋eSIM","IP68（水深6m・30分）","160.7×77.6×7.85mm",240,"最大29時間",29,"MagSafe 最大15W","対応","非対応","iOS 27",6.7,160.7,77.6],
+["iPhone 15","15","2023年9月22日","6.1インチ","OLED（有機EL）","2,556×1,179","60Hz","A16 Bionic","128 / 256 / 512GB","48MP 広角＋12MP超広角","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","147.6×71.6×7.8mm",171,"最大20時間",20,"MagSafe / Qi2 最大15W","対応","非対応","iOS 27",6.1,147.6,71.6],
+["iPhone 15 Plus","15","2023年9月22日","6.7インチ","OLED（有機EL）","2,796×1,290","60Hz","A16 Bionic","128 / 256 / 512GB","48MP 広角＋12MP超広角","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","160.9×77.8×7.8mm",201,"最大26時間",26,"MagSafe / Qi2 最大15W","対応","非対応","iOS 27",6.7,160.9,77.8],
+["iPhone 15 Pro","15","2023年9月22日","6.1インチ","OLED（有機EL）","2,556×1,179","最大120Hz ProMotion","A17 Pro","128 / 256 / 512GB / 1TB","48MP 広角＋12MP超広角＋12MP望遠3倍","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","146.6×70.6×8.25mm",187,"最大23時間",23,"MagSafe / Qi2 最大15W","対応","対応","iOS 27",6.1,146.6,70.6],
+["iPhone 15 Pro Max","15","2023年9月22日","6.7インチ","OLED（有機EL）","2,796×1,290","最大120Hz ProMotion","A17 Pro","256 / 512GB / 1TB","48MP 広角＋12MP超広角＋12MP望遠5倍","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","159.9×76.7×8.25mm",221,"最大29時間",29,"MagSafe / Qi2 最大15W","対応","対応","iOS 27",6.7,159.9,76.7],
+["iPhone 16","16","2024年9月20日","6.1インチ","OLED（有機EL）","2,556×1,179","60Hz","A18","128 / 256 / 512GB","48MP 広角＋12MP超広角","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","147.6×71.6×7.8mm",170,"最大22時間",22,"MagSafe 最大25W / Qi2 最大15W","対応","対応","iOS 27",6.1,147.6,71.6],
+["iPhone 16 Plus","16","2024年9月20日","6.7インチ","OLED（有機EL）","2,796×1,290","60Hz","A18","128 / 256 / 512GB","48MP 広角＋12MP超広角","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","160.9×77.8×7.8mm",199,"最大27時間",27,"MagSafe 最大25W / Qi2 最大15W","対応","対応","iOS 27",6.7,160.9,77.8],
+["iPhone 16 Pro","16","2024年9月20日","6.3インチ","OLED（有機EL）","2,622×1,206","最大120Hz ProMotion","A18 Pro","128 / 256 / 512GB / 1TB","48MP 広角＋48MP超広角＋12MP望遠5倍","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","149.6×71.5×8.25mm",199,"最大27時間",27,"MagSafe 最大25W / Qi2 最大15W","対応","対応","iOS 27",6.3,149.6,71.5],
+["iPhone 16 Pro Max","16","2024年9月20日","6.9インチ","OLED（有機EL）","2,868×1,320","最大120Hz ProMotion","A18 Pro","256 / 512GB / 1TB","48MP 広角＋48MP超広角＋12MP望遠5倍","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","163.0×77.6×8.25mm",227,"最大33時間",33,"MagSafe 最大25W / Qi2 最大15W","対応","対応","iOS 27",6.9,163,77.6],
+["iPhone 16e","16","2025年2月28日","6.1インチ","OLED（有機EL）","2,532×1,170","60Hz","A18","128 / 256 / 512GB","48MP シングル","12MP","Face ID（顔）","USB-C","nano-SIM＋eSIM","IP68（水深6m・30分）","146.7×71.5×7.8mm",167,"最大26時間",26,"Qi 最大7.5W（MagSafe非対応）","対応","対応","iOS 27",6.1,146.7,71.5],
+["iPhone 17","17・Air","2025年9月19日","6.3インチ","OLED（有機EL）","2,622×1,206","最大120Hz ProMotion","A19","256 / 512GB","48MP 広角＋48MP超広角","18MP センターフレーム","Face ID（顔）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","149.6×71.5×7.95mm",177,"最大30時間",30,"MagSafe / Qi2 最大25W","対応","対応","iOS 27",6.3,149.6,71.5],
+["iPhone Air","17・Air","2025年9月19日","6.5インチ","OLED（有機EL）","2,736×1,260","最大120Hz ProMotion","A19 Pro","256 / 512GB / 1TB","48MP シングル","18MP センターフレーム","Face ID（顔）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","156.2×74.7×5.64mm",165,"最大27時間",27,"MagSafe / Qi2 最大20W","対応","対応","iOS 27",6.5,156.2,74.7],
+["iPhone 17 Pro","17・Air","2025年9月19日","6.3インチ","OLED（有機EL）","2,622×1,206","最大120Hz ProMotion","A19 Pro","256 / 512GB / 1TB","48MP 広角＋超広角＋望遠4倍","18MP センターフレーム","Face ID（顔）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","150.0×71.9×8.75mm",206,"最大33時間",33,"MagSafe / Qi2 最大25W","対応","対応","iOS 27",6.3,150,71.9],
+["iPhone 17 Pro Max","17・Air","2025年9月19日","6.9インチ","OLED（有機EL）","2,868×1,320","最大120Hz ProMotion","A19 Pro","256 / 512GB / 1TB / 2TB","48MP 広角＋超広角＋望遠4倍","18MP センターフレーム","Face ID（顔）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","163.4×78.0×8.75mm",233,"最大39時間",39,"MagSafe / Qi2 最大25W","対応","対応","iOS 27",6.9,163.4,78],
+["iPhone 17e","17・Air","2026年3月11日","6.1インチ","OLED（有機EL）","2,532×1,170","60Hz","A19","256 / 512GB","48MP シングル","12MP","Face ID（顔）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","146.7×71.5×7.8mm",169,"最大26時間",26,"MagSafe 最大20W","対応","対応","iOS 27",6.1,146.7,71.5],
+["iPhone 18 Pro","18・Duo","2026年9月18日","6.3インチ","OLED（有機EL）","2,622×1,206","最大120Hz ProMotion","A20 Pro","256 / 512GB / 1TB / 2TB","48MP 広角（可変絞り）＋超広角＋望遠4倍","18MP センターフレーム","Face ID（顔）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","150.0×71.9×8.75mm",211,"最大36時間",36,"MagSafe / Qi2 最大25W","対応","対応","iOS 27",6.3,150,71.9],
+["iPhone 18 Pro Max","18・Duo","2026年9月18日","6.9インチ","OLED（有機EL）","2,868×1,320","最大120Hz ProMotion","A20 Pro","256 / 512GB / 1TB / 2TB","48MP 広角（可変絞り）＋超広角＋望遠4倍","18MP センターフレーム","Face ID（顔）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","163.4×78.0×8.75mm",249,"最大45時間",45,"MagSafe / Qi2 最大25W","対応","対応","iOS 27",6.9,163.4,78],
+["iPhone Duo（折りたたみ）","18・Duo","2026年10月23日","内側7.6 / 外側5.4インチ","OLED（有機EL・折りたたみ）","内側1,878×2,670 / 外側1,398×2,034","最大120Hz ProMotion","A20 Pro","256 / 512GB / 1TB / 2TB","48MP 広角＋48MP超広角","外側12MP / 内側画面下カメラ","Touch ID（側面ボタン・指紋）","USB-C","eSIM専用（物理SIMなし）","IP68（水深6m・30分）","閉：117.8×84.1×11.3mm 開：117.8×164.6×5.2mm",254,"外側最大44時間 / 内側最大31時間",44,"MagSafe / Qi2 最大25W","対応","対応","iOS 27",7.6,117.8,84.1]
+];
+var MODELS=D.map(function(r){return{name:r[0],gen:r[1],release:r[2],screen:r[3],panel:r[4],res:r[5],hz:r[6],chip:r[7],
+storage:r[8],rear:r[9],front:r[10],bio:r[11],port:r[12],sim:r[13],ip:r[14],size:r[15],weight:r[16],
+battery:r[17],batteryH:r[18],wireless:r[19],g5:r[20],ai:r[21],ios:r[22],inch:r[23],h:r[24],w:r[25]};});
+
+/* iPadデータ: iPhoneと同じ列順（防水・ワイヤレス・5Gの列は空）＋末尾に [Pencil, キーボード, スピーカー]。
+   重さ・サイズはWi-Fiモデル、バッテリーはWi-Fiでのビデオ再生最大時間 */
+var IPAD_D=[
+["iPad（第6世代）","無印","2018年3月","9.7インチ","LCD（液晶・非ラミネート）","2,048×1,536","60Hz","A10 Fusion","32 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM（Cellularモデル）","","240.0×169.5×7.5mm",469,"最大10時間",10,"","","非対応","iPadOS 17",9.7,240,169.5,"Apple Pencil（第1世代）","Bluetoothキーボードのみ","2スピーカー"],
+["11インチiPad Pro（第1世代）","Pro 11","2018年11月","11インチ","LCD（液晶）","2,388×1,668","最大120Hz ProMotion","A12X Bionic","64 / 256 / 512GB / 1TB","12MP シングル","7MP TrueDepth","Face ID（顔）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","247.6×178.5×5.9mm",468,"最大10時間",10,"","","非対応","iPadOS 26",11,247.6,178.5,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["12.9インチiPad Pro（第3世代）","Pro 12.9・13","2018年11月","12.9インチ","LCD（液晶）","2,732×2,048","最大120Hz ProMotion","A12X Bionic","64 / 256 / 512GB / 1TB","12MP シングル","7MP TrueDepth","Face ID（顔）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","280.6×214.9×5.9mm",631,"最大10時間",10,"","","非対応","iPadOS 26",12.9,280.6,214.9,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["iPad mini（第5世代）","mini","2019年3月","7.9インチ","LCD（液晶）","2,048×1,536","60Hz","A12 Bionic","64 / 256GB","8MP シングル","7MP","Touch ID（ホームボタン）","Lightning","nano-SIM＋eSIM（Cellularモデル）","","203.2×134.8×6.1mm",301,"最大10時間",10,"","","非対応","iPadOS 26",7.9,203.2,134.8,"Apple Pencil（第1世代）","Bluetoothキーボードのみ","2スピーカー"],
+["iPad Air（第3世代）","Air","2019年3月","10.5インチ","LCD（液晶）","2,224×1,668","60Hz","A12 Bionic","64 / 256GB","8MP シングル","7MP","Touch ID（ホームボタン）","Lightning","nano-SIM＋eSIM（Cellularモデル）","","250.6×174.1×6.1mm",456,"最大10時間",10,"","","非対応","iPadOS 26",10.5,250.6,174.1,"Apple Pencil（第1世代）","Smart Keyboard","2スピーカー"],
+["iPad（第7世代）","無印","2019年9月","10.2インチ","LCD（液晶・非ラミネート）","2,160×1,620","60Hz","A10 Fusion","32 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM＋eSIM（Cellularモデル）","","250.6×174.1×7.5mm",483,"最大10時間",10,"","","非対応","iPadOS 18",10.2,250.6,174.1,"Apple Pencil（第1世代）","Smart Keyboard","2スピーカー"],
+["11インチiPad Pro（第2世代）","Pro 11","2020年3月","11インチ","LCD（液晶）","2,388×1,668","最大120Hz ProMotion","A12Z Bionic","128 / 256 / 512GB / 1TB","12MP 広角＋10MP超広角＋LiDAR","7MP TrueDepth","Face ID（顔）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","247.6×178.5×5.9mm",471,"最大10時間",10,"","","非対応","iPadOS 27",11,247.6,178.5,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["12.9インチiPad Pro（第4世代）","Pro 12.9・13","2020年3月","12.9インチ","LCD（液晶）","2,732×2,048","最大120Hz ProMotion","A12Z Bionic","128 / 256 / 512GB / 1TB","12MP 広角＋10MP超広角＋LiDAR","7MP TrueDepth","Face ID（顔）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","280.6×214.9×5.9mm",641,"最大10時間",10,"","","非対応","iPadOS 27",12.9,280.6,214.9,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["iPad（第8世代）","無印","2020年9月","10.2インチ","LCD（液晶・非ラミネート）","2,160×1,620","60Hz","A12 Bionic","32 / 128GB","8MP シングル","1.2MP","Touch ID（ホームボタン）","Lightning","nano-SIM＋eSIM（Cellularモデル）","","250.6×174.1×7.5mm",490,"最大10時間",10,"","","非対応","iPadOS 26",10.2,250.6,174.1,"Apple Pencil（第1世代）","Smart Keyboard","2スピーカー"],
+["iPad Air（第4世代）","Air","2020年10月","10.9インチ","LCD（液晶）","2,360×1,640","60Hz","A14 Bionic","64 / 256GB","12MP シングル","7MP","Touch ID（トップボタン）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","247.6×178.5×6.1mm",458,"最大10時間",10,"","","非対応","iPadOS 27",10.9,247.6,178.5,"Apple Pencil（第2世代）","Magic Keyboard","横向きステレオスピーカー"],
+["11インチiPad Pro（第3世代）","Pro 11","2021年5月","11インチ","LCD（液晶）","2,388×1,668","最大120Hz ProMotion","M1","128 / 256 / 512GB / 1TB / 2TB","12MP 広角＋10MP超広角＋LiDAR","12MP 超広角センターフレーム","Face ID（顔）","Thunderbolt / USB-C","nano-SIM＋eSIM（Cellularモデル）","","247.6×178.5×5.9mm",466,"最大10時間",10,"","","対応","iPadOS 27",11,247.6,178.5,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["12.9インチiPad Pro（第5世代）","Pro 12.9・13","2021年5月","12.9インチ","mini-LED（Liquid Retina XDR）","2,732×2,048","最大120Hz ProMotion","M1","128 / 256 / 512GB / 1TB / 2TB","12MP 広角＋10MP超広角＋LiDAR","12MP 超広角センターフレーム","Face ID（顔）","Thunderbolt / USB-C","nano-SIM＋eSIM（Cellularモデル）","","280.6×214.9×6.4mm",682,"最大10時間",10,"","","対応","iPadOS 27",12.9,280.6,214.9,"Apple Pencil（第2世代）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["iPad（第9世代）","無印","2021年9月","10.2インチ","LCD（液晶・非ラミネート）","2,160×1,620","60Hz","A13 Bionic","64 / 256GB","8MP シングル","12MP 超広角センターフレーム","Touch ID（ホームボタン）","Lightning","nano-SIM＋eSIM（Cellularモデル）","","250.6×174.1×7.5mm",487,"最大10時間",10,"","","非対応","iPadOS 27",10.2,250.6,174.1,"Apple Pencil（第1世代）","Smart Keyboard","2スピーカー"],
+["iPad mini（第6世代）","mini","2021年9月","8.3インチ","LCD（液晶）","2,266×1,488","60Hz","A15 Bionic","64 / 256GB","12MP シングル","12MP 超広角センターフレーム","Touch ID（トップボタン）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","195.4×134.8×6.3mm",293,"最大10時間",10,"","","非対応","iPadOS 27",8.3,195.4,134.8,"Apple Pencil（第2世代）","Bluetoothキーボードのみ","横向きステレオスピーカー"],
+["iPad Air（第5世代）","Air","2022年3月","10.9インチ","LCD（液晶）","2,360×1,640","60Hz","M1","64 / 256GB","12MP シングル","12MP 超広角センターフレーム","Touch ID（トップボタン）","USB-C","nano-SIM＋eSIM（Cellularモデル）","","247.6×178.5×6.1mm",461,"最大10時間",10,"","","対応","iPadOS 27",10.9,247.6,178.5,"Apple Pencil（第2世代）","Magic Keyboard","横向きステレオスピーカー"],
+["iPad（第10世代）","無印","2022年10月","10.9インチ","LCD（液晶）","2,360×1,640","60Hz","A14 Bionic","64 / 256GB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C（USB 2.0）","nano-SIM＋eSIM（Cellularモデル）","","248.6×179.5×7.0mm",477,"最大10時間",10,"","","非対応","iPadOS 27",10.9,248.6,179.5,"Apple Pencil（USB-C）／第1世代はアダプタ使用","Magic Keyboard Folio","横向きステレオスピーカー"],
+["11インチiPad Pro（第4世代）","Pro 11","2022年10月","11インチ","LCD（液晶）","2,388×1,668","最大120Hz ProMotion","M2","128 / 256 / 512GB / 1TB / 2TB","12MP 広角＋10MP超広角＋LiDAR","12MP 超広角センターフレーム","Face ID（顔）","Thunderbolt / USB-C","nano-SIM＋eSIM（Cellularモデル）","","247.6×178.5×5.9mm",466,"最大10時間",10,"","","対応","iPadOS 27",11,247.6,178.5,"Apple Pencil（第2世代・ホバー対応）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["12.9インチiPad Pro（第6世代）","Pro 12.9・13","2022年10月","12.9インチ","mini-LED（Liquid Retina XDR）","2,732×2,048","最大120Hz ProMotion","M2","128 / 256 / 512GB / 1TB / 2TB","12MP 広角＋10MP超広角＋LiDAR","12MP 超広角センターフレーム","Face ID（顔）","Thunderbolt / USB-C","nano-SIM＋eSIM（Cellularモデル）","","280.6×214.9×6.4mm",682,"最大10時間",10,"","","対応","iPadOS 27",12.9,280.6,214.9,"Apple Pencil（第2世代・ホバー対応）","Magic Keyboard / Smart Keyboard Folio","4スピーカー"],
+["11インチiPad Air（M2）","Air","2024年5月","11インチ","LCD（液晶）","2,360×1,640","60Hz","M2","128 / 256 / 512GB / 1TB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C","eSIM専用（Cellularモデル）","","247.6×178.5×6.1mm",462,"最大10時間",10,"","","対応","iPadOS 27",11,247.6,178.5,"Apple Pencil Pro / USB-C","Magic Keyboard","横向きステレオスピーカー"],
+["13インチiPad Air（M2）","Air","2024年5月","13インチ","LCD（液晶）","2,732×2,048","60Hz","M2","128 / 256 / 512GB / 1TB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C","eSIM専用（Cellularモデル）","","280.6×214.9×6.1mm",617,"最大10時間",10,"","","対応","iPadOS 27",13,280.6,214.9,"Apple Pencil Pro / USB-C","Magic Keyboard","横向きステレオスピーカー"],
+["11インチiPad Pro（M4）","Pro 11","2024年5月","11インチ","OLED（タンデム・Ultra Retina XDR）","2,420×1,668","最大120Hz ProMotion","M4","256 / 512GB / 1TB / 2TB","12MP シングル＋LiDAR","12MP 横向きセンターフレーム","Face ID（顔）","Thunderbolt / USB 4","eSIM専用（Cellularモデル）","","249.7×177.5×5.3mm",444,"最大10時間",10,"","","対応","iPadOS 27",11,249.7,177.5,"Apple Pencil Pro / USB-C","iPad Pro用Magic Keyboard","4スピーカー"],
+["13インチiPad Pro（M4）","Pro 12.9・13","2024年5月","13インチ","OLED（タンデム・Ultra Retina XDR）","2,752×2,064","最大120Hz ProMotion","M4","256 / 512GB / 1TB / 2TB","12MP シングル＋LiDAR","12MP 横向きセンターフレーム","Face ID（顔）","Thunderbolt / USB 4","eSIM専用（Cellularモデル）","","281.6×215.5×5.1mm",579,"最大10時間",10,"","","対応","iPadOS 27",13,281.6,215.5,"Apple Pencil Pro / USB-C","iPad Pro用Magic Keyboard","4スピーカー"],
+["iPad mini（A17 Pro）","mini","2024年10月","8.3インチ","LCD（液晶）","2,266×1,488","60Hz","A17 Pro","128 / 256 / 512GB","12MP シングル","12MP 超広角センターフレーム","Touch ID（トップボタン）","USB-C","eSIM専用（Cellularモデル）","","195.4×134.8×6.3mm",293,"最大10時間",10,"","","対応","iPadOS 27",8.3,195.4,134.8,"Apple Pencil Pro / USB-C","Bluetoothキーボードのみ","横向きステレオスピーカー"],
+["iPad（A16）","無印","2025年3月","11インチ","LCD（液晶）","2,360×1,640","60Hz","A16","128 / 256 / 512GB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C（USB 2.0）","eSIM専用（Cellularモデル）","","248.6×179.5×7.0mm",477,"最大10時間",10,"","","非対応","iPadOS 27",11,248.6,179.5,"Apple Pencil（USB-C）／第1世代はアダプタ使用","Magic Keyboard Folio","横向きステレオスピーカー"],
+["11インチiPad Air（M3）","Air","2025年3月","11インチ","LCD（液晶）","2,360×1,640","60Hz","M3","128 / 256 / 512GB / 1TB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C","eSIM専用（Cellularモデル）","","247.6×178.5×6.1mm",460,"最大10時間",10,"","","対応","iPadOS 27",11,247.6,178.5,"Apple Pencil Pro / USB-C","iPad Air用Magic Keyboard","横向きステレオスピーカー"],
+["13インチiPad Air（M3）","Air","2025年3月","13インチ","LCD（液晶）","2,732×2,048","60Hz","M3","128 / 256 / 512GB / 1TB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C","eSIM専用（Cellularモデル）","","280.6×214.9×6.1mm",616,"最大10時間",10,"","","対応","iPadOS 27",13,280.6,214.9,"Apple Pencil Pro / USB-C","iPad Air用Magic Keyboard","横向きステレオスピーカー"],
+["11インチiPad Pro（M5）","Pro 11","2025年10月","11インチ","OLED（タンデム・Ultra Retina XDR）","2,420×1,668","最大120Hz ProMotion","M5","256 / 512GB / 1TB / 2TB","12MP シングル＋LiDAR","12MP 横向きセンターフレーム","Face ID（顔）","Thunderbolt / USB 4（最大40Gb/s）","eSIM専用（Cellularモデル）","","249.7×177.5×5.3mm",444,"最大10時間",10,"","","対応","iPadOS 27",11,249.7,177.5,"Apple Pencil Pro / USB-C","iPad Pro用Magic Keyboard","4スピーカー"],
+["13インチiPad Pro（M5）","Pro 12.9・13","2025年10月","13インチ","OLED（タンデム・Ultra Retina XDR）","2,752×2,064","最大120Hz ProMotion","M5","256 / 512GB / 1TB / 2TB","12MP シングル＋LiDAR","12MP 横向きセンターフレーム","Face ID（顔）","Thunderbolt / USB 4（最大40Gb/s）","eSIM専用（Cellularモデル）","","281.6×215.5×5.1mm",579,"最大10時間",10,"","","対応","iPadOS 27",13,281.6,215.5,"Apple Pencil Pro / USB-C","iPad Pro用Magic Keyboard","4スピーカー"],
+["11インチiPad Air（M4）","Air","2026年3月","11インチ","LCD（液晶）","2,360×1,640","60Hz","M4","128 / 256 / 512GB / 1TB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C（最大10Gb/s）","eSIM専用（Cellularモデル）","","247.6×178.5×6.1mm",464,"最大10時間",10,"","","対応","iPadOS 27",11,247.6,178.5,"Apple Pencil Pro / USB-C","iPad Air用Magic Keyboard","横向きステレオスピーカー"],
+["13インチiPad Air（M4）","Air","2026年3月","13インチ","LCD（液晶）","2,732×2,048","60Hz","M4","128 / 256 / 512GB / 1TB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C（最大10Gb/s）","eSIM専用（Cellularモデル）","","280.6×214.9×6.1mm",616,"最大10時間",10,"","","対応","iPadOS 27",13,280.6,214.9,"Apple Pencil Pro / USB-C","iPad Air用Magic Keyboard","横向きステレオスピーカー"],
+["iPad mini（A20 Pro）","mini","2026年11月","8.5インチ","OLED（Super Retina XDR）","2,316×1,512","60Hz","A20 Pro","128 / 256 / 512GB","12MP シングル","12MP 横向きセンターフレーム","Touch ID（トップボタン）","USB-C（最大10Gb/s）","eSIM専用（Cellularモデル）","","195.3×132.6×5.4mm",255,"最大10時間",10,"","","対応","iPadOS 27",8.5,195.3,132.6,"Apple Pencil Pro / USB-C","Bluetoothキーボードのみ","Acoustic Display"]
+];
+var MODELS_IPAD=IPAD_D.map(function(r){return{name:r[0],gen:r[1],release:r[2],screen:r[3],panel:r[4],res:r[5],hz:r[6],chip:r[7],
+storage:r[8],rear:r[9],front:r[10],bio:r[11],port:r[12],sim:r[13],ip:r[14],size:r[15],weight:r[16],
+battery:r[17],batteryH:r[18],wireless:r[19],g5:r[20],ai:r[21],ios:r[22],inch:r[23],h:r[24],w:r[25],
+pencil:r[26],keyboard:r[27],speaker:r[28]};});
+
+var ROWS_IPHONE=[
+ ["発売日（日本）","release",""],
+ ["画面サイズ","screen","数字が大きいほど画面が大きい"],
+ ["画面の種類","panel","OLED＝黒が締まって鮮やか／LCD＝液晶"],
+ ["解像度","res","数字が大きいほど細かくきれい"],
+ ["なめらかさ","hz","ProMotion＝スクロールがなめらか"],
+ ["チップ（頭脳）","chip","数字が大きいほど速い・長く使える"],
+ ["容量（ストレージ）","storage","写真・動画・アプリを入れる場所"],
+ ["背面カメラ","rear","超広角＝広く撮れる／望遠＝遠くを大きく"],
+ ["前面カメラ","front","自撮り・ビデオ通話用"],
+ ["生体認証","bio","顔か指紋でロック解除"],
+ ["充電端子","port","USB-C＝今の共通規格／Lightning＝旧規格"],
+ ["SIM（日本モデル）","sim","eSIM専用＝物理カードは入らない"],
+ ["防水防塵","ip","IP68が現行の最上位クラス"],
+ ["本体サイズ（高さ×幅×厚さ）","size",""],
+ ["重さ","weight","","light"],
+ ["バッテリー（ビデオ再生）","battery","Apple公式の目安。長いほど持つ","batteryH"],
+ ["ワイヤレス充電","wireless","MagSafe＝磁石で充電器がくっつく"],
+ ["5G","g5",""],
+ ["Apple Intelligence","ai","AppleのAI機能が使えるか"],
+ ["入れられる最新iOS","ios","2026年12月15日時点"]
+];
+var ROWS_IPAD=[
+ ["発売時期","release",""],
+ ["画面サイズ","screen","数字が大きいほど画面が大きい"],
+ ["画面の種類","panel","OLED／mini-LED＝黒が締まって鮮やか、LCD＝液晶"],
+ ["解像度","res","数字が大きいほど細かくきれい"],
+ ["なめらかさ","hz","ProMotion＝スクロールやペンがなめらか"],
+ ["チップ（頭脳）","chip","数字が大きいほど速い・長く使える"],
+ ["容量（ストレージ）","storage","写真・動画・アプリを入れる場所"],
+ ["背面カメラ","rear","超広角＝広く撮れる／LiDAR＝3D計測用"],
+ ["前面カメラ","front","自撮り・ビデオ通話用。センターフレーム＝自動で追尾"],
+ ["生体認証","bio","顔か指紋でロック解除"],
+ ["充電端子","port","USB-C＝今の共通規格／Lightning＝旧規格"],
+ ["SIM（Cellularモデル）","sim","eSIM専用＝物理カードは入らない"],
+ ["Apple Pencil","pencil","世代が違うと使えません。買い替え時は要確認"],
+ ["キーボード","keyboard","純正キーボードの対応"],
+ ["本体サイズ（高さ×幅×厚さ）","size","Wi-Fiモデル"],
+ ["重さ","weight","Wi-Fiモデル","light"],
+ ["バッテリー（ビデオ再生）","battery","Apple公式の目安（Wi-Fi利用時）。Cellularモデルは最大9時間"],
+ ["スピーカー","speaker",""],
+ ["Apple Intelligence","ai","AppleのAI機能が使えるか"],
+ ["入れられる最新iPadOS","ios","2026年12月17日時点"]
+];
+
+function byNameIn(list,n){for(var i=0;i<list.length;i++)if(list[i].name===n)return list[i];}
+function byName(n){return byNameIn(MODELS,n);}
+var CAT="iphone";
+var DATA={
+ iphone:{models:MODELS,rows:ROWS_IPHONE,gens:["すべて","8・X","XS・XR","11","12","13","14","15","16","17・Air","18・Duo","SE"],
+   selected:[byNameIn(MODELS,"iPhone 12"),byNameIn(MODELS,"iPhone 17")],third:"iPhone 18 Pro",
+   lead:'iPhone 8 から最新の iPhone 18 Pro / Duo まで<b>全40機種</b>。機種をタップして選び替えると、<b>違いのある行が黄色</b>で分かります。接客でそのまま見せて説明できます。',
+   sizeNote:"本体の縦横を同じ縮尺で描いています（折りたたみ Duo は閉じた状態）。"},
+ ipad:{models:MODELS_IPAD,rows:ROWS_IPAD,gens:["すべて","無印","mini","Air","Pro 11","Pro 12.9・13"],
+   selected:[byNameIn(MODELS_IPAD,"iPad（第9世代）"),byNameIn(MODELS_IPAD,"11インチiPad Air（M4）")],third:"iPad mini（A20 Pro）",
+   lead:'2018年の iPad（第6世代）から最新の iPad mini（A20 Pro）まで<b>全31機種</b>（無印・mini・Air・Pro）。機種をタップして選び替えると、<b>違いのある行が黄色</b>で分かります。Apple Pencil の世代違いにもご注意ください。',
+   sizeNote:"本体の縦横を同じ縮尺で描いています（Wi-Fiモデル）。"}
+};
+var ROWS=DATA.iphone.rows, GENS=DATA.iphone.gens;
+var selected=DATA.iphone.selected;
+var diffOnly=false, activeSlot=0, filterGen="すべて";
+function relKey(m){var p=m.release.match(/(\d+)年(\d+)月(?:(\d+)日)?/);
+  return p?(+p[1])*10000+(+p[2])*100+(p[3]?+p[3]:0):0;}
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function val(m,key){return key==="weight"?m.weight+"g":m[key];}
+
+function renderSlots(){
+  var el=document.getElementById("slots");
+  el.className="slots"+(selected.length===3?" three":"");
+  el.innerHTML=selected.map(function(m,i){
+    return '<button class="slot" data-slot="'+i+'" aria-label="'+esc(m.name)+'を変更">'+
+      '<div class="tag">'+(i+1)+'台目</div><div class="name">'+esc(m.name)+'</div>'+
+      '<div class="meta">'+esc(m.release)+'発売<br>'+esc(m.screen)+'・'+esc(m.chip)+'・'+m.weight+'g</div>'+
+      '<div class="change">タップして機種を変更 ▾</div></button>';
+  }).join("");
+  Array.prototype.forEach.call(el.querySelectorAll(".slot"),function(b){
+    b.addEventListener("click",function(){openPicker(+b.getAttribute("data-slot"));});
+  });
+  document.getElementById("addBtn").textContent=
+    selected.length===3?"3台目を外して2台で比べる":"＋ 3台目を追加して比べる";
+}
+
+function renderSummary(){
+  var items=[],a=selected[0],b=selected[selected.length-1];
+  if(selected.length>=2&&a!==b){
+    var newer=relKey(a)<relKey(b)?b:a, older=newer===a?b:a;
+    items.push("<b>"+esc(newer.name)+"</b>の方が新しい機種です（"+esc(older.release)+" → "+esc(newer.release)+"発売）。");
+    if(a.inch!==b.inch){
+      var big=a.inch>b.inch?a:b,small=big===a?b:a;
+      items.push("画面は<b>"+esc(big.name)+"</b>が大きいです（"+esc(small.screen)+" → "+esc(big.screen)+"）。");
+    } else items.push("画面サイズは同じ"+esc(a.screen)+"です。");
+    if(a.panel!==b.panel)items.push("画面は "+esc(a.name)+" が"+esc(a.panel)+"、"+esc(b.name)+" が"+esc(b.panel)+"です。");
+    if(a.hz!==b.hz)items.push("画面のなめらかさは "+esc(a.name)+" が"+esc(a.hz)+"、"+esc(b.name)+" が"+esc(b.hz)+"です。");
+    if(a.chip!==b.chip)items.push("速さの目安チップは "+esc(a.chip)+" → "+esc(b.chip)+"（"+esc(a.name)+" → "+esc(b.name)+"）。");
+    if(a.batteryH!==b.batteryH){
+      var long=a.batteryH>b.batteryH?a:b,short=long===a?b:a;
+      items.push("バッテリー（ビデオ再生）は<b>"+esc(long.name)+"</b>が約"+(long.batteryH-short.batteryH)+"時間長持ちします（"+esc(short.battery)+" → "+esc(long.battery)+"）。");
+    }
+    if(a.rear!==b.rear)items.push("背面カメラは "+esc(a.name)+"："+esc(a.rear)+"／"+esc(b.name)+"："+esc(b.rear)+"。");
+    if(a.port!==b.port)items.push("充電端子が違います："+esc(a.name)+" は"+esc(a.port)+"、"+esc(b.name)+" は"+esc(b.port)+"。ケーブルの買い替えにご注意ください。");
+    if(a.sim!==b.sim)items.push("SIMは "+esc(a.name)+" が"+esc(a.sim)+"、"+esc(b.name)+" が"+esc(b.sim)+"です。");
+    if(a.bio!==b.bio)items.push("ロック解除は "+esc(a.name)+" が"+esc(a.bio)+"、"+esc(b.name)+" が"+esc(b.bio)+"です。");
+    if(a.weight!==b.weight){
+      var light=a.weight<b.weight?a:b,heavy=light===a?b:a;
+      items.push("重さは<b>"+esc(light.name)+"</b>が"+(heavy.weight-light.weight)+"g軽いです（"+heavy.weight+"g → "+light.weight+"g）。");
+    }
+    if(a.ai!==b.ai)items.push("Apple Intelligence（AppleのAI機能）は "+esc(a.ai==="対応"?a.name:b.name)+" だけ使えます。");
+    if(a.ios!==b.ios)items.push("最新"+(CAT==="ipad"?"iPadOS":"iOS")+"は "+esc(a.name)+" が"+esc(a.ios)+"まで、"+esc(b.name)+" は"+esc(b.ios)+"まで入れられます。");
+    if(CAT==="ipad"&&a.pencil!==b.pencil)items.push("Apple Pencilは "+esc(a.name)+" が"+esc(a.pencil)+"、"+esc(b.name)+" が"+esc(b.pencil)+"対応です。ペンの買い替えが必要かご確認ください。");
+    if(CAT==="ipad"&&a.keyboard!==b.keyboard)items.push("キーボードは "+esc(a.name)+" が"+esc(a.keyboard)+"、"+esc(b.name)+" が"+esc(b.keyboard)+"です。");
+    if(a.g5!==b.g5)items.push("5Gは "+esc(a.g5==="対応"?a.name:b.name)+" だけ対応しています。");
+  }
+  document.getElementById("summaryBody").innerHTML=items.length?
+    "<ul>"+items.map(function(s){return "<li>"+s+"</li>";}).join("")+"</ul>":
+    '<p class="none">同じ機種が選ばれています。別の機種を選ぶと違いがここに出ます。</p>';
+}
+
+function renderPhones(){
+  var maxH=Math.max.apply(null,selected.map(function(m){return m.h;}));
+  var scale=168/maxH;
+  document.getElementById("phones").innerHTML=selected.map(function(m){
+    return '<div class="phonebox"><div class="phone'+(CAT==="ipad"?" ipad":"")+'" style="width:'+Math.round(m.w*scale)+'px;height:'+Math.round(m.h*scale)+'px"></div>'+
+      '<div class="plabel">'+esc(m.name)+'<span>'+esc(m.screen)+'・'+m.weight+'g</span></div></div>';
+  }).join("");
+}
+
+function renderTable(){
+  var html="<thead><tr><th class='rowhead'>項目</th>"+selected.map(function(m){
+    return "<th>"+esc(m.name)+"<small>"+esc(m.release)+"発売</small></th>";}).join("")+"</tr></thead><tbody>";
+  ROWS.forEach(function(r){
+    var label=r[0],key=r[1],help=r[2],best=r[3];
+    var vals=selected.map(function(m){return val(m,key);});
+    var isDiff=vals.some(function(v){return v!==vals[0];});
+    if(diffOnly&&!isDiff)return;
+    var bestIdx=-1;
+    if(best&&isDiff){
+      var nums=selected.map(function(m){return best==="light"?m.weight:m.batteryH;});
+      var target=best==="light"?Math.min.apply(null,nums):Math.max.apply(null,nums);
+      if(nums.filter(function(n){return n===target;}).length===1)bestIdx=nums.indexOf(target);
+    }
+    html+="<tr class='"+(isDiff?"diff":"")+"'><th class='rowhead'>"+esc(label)+
+      (help?"<small>"+esc(help)+"</small>":"")+"</th>"+
+      vals.map(function(v,i){
+        var cls=(v==="対応")?"yes":(v==="非対応")?"no":"";
+        return "<td class='"+cls+"'>"+esc(v)+
+          (i===bestIdx?'<span class="badge best">'+(best==="light"?"軽い":"長持ち")+"</span>":"")+"</td>";
+      }).join("")+"</tr>";
+  });
+  document.getElementById("tbl").innerHTML=html+"</tbody>";
+}
+
+function render(){renderSlots();renderSummary();renderPhones();renderTable();}
+
+document.getElementById("addBtn").addEventListener("click",function(){
+  if(selected.length===3)selected.pop();
+  else selected.push(byName(DATA[CAT].third));
+  render();
+});
+document.getElementById("diffOnly").addEventListener("click",function(){
+  diffOnly=!diffOnly;this.setAttribute("aria-pressed",diffOnly);renderTable();
+});
+
+/* picker */
+function renderFilters(){
+  document.getElementById("filters").innerHTML=GENS.map(function(g){
+    return '<button class="fchip" data-gen="'+g+'" aria-pressed="'+(g===filterGen)+'">'+g+'</button>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".fchip"),function(b){
+    b.addEventListener("click",function(){filterGen=b.getAttribute("data-gen");renderFilters();renderList();});
+  });
+}
+function renderList(){
+  var q=document.getElementById("search").value.trim().toLowerCase().replace(/\s+/g,"");
+  var items=MODELS.filter(function(m){
+    if(filterGen!=="すべて"&&m.gen!==filterGen)return false;
+    if(!q)return true;
+    return m.name.toLowerCase().replace(/\s+/g,"").indexOf(q)>=0;
+  }).slice().reverse();
+  document.getElementById("list").innerHTML=items.length?items.map(function(m){
+    var sel=selected[activeSlot]===m;
+    return '<button class="mitem'+(sel?" sel":"")+'" data-name="'+esc(m.name)+'">'+
+      '<span><span class="mn">'+esc(m.name)+'</span><br><span class="mm">'+esc(m.screen)+'・'+esc(m.chip)+'・'+m.weight+'g</span></span>'+
+      '<span class="yr">'+esc(m.release)+'</span></button>';
+  }).join(""):'<p style="color:var(--sub);padding:16px 4px">見つかりませんでした。検索語を変えてみてください。</p>';
+  Array.prototype.forEach.call(document.querySelectorAll(".mitem"),function(b){
+    b.addEventListener("click",function(){
+      selected[activeSlot]=byName(b.getAttribute("data-name"));
+      closePicker();render();
+    });
+  });
+}
+function openPicker(slot){
+  activeSlot=slot;
+  document.getElementById("sheetTitle").textContent=(slot+1)+"台目の機種を選ぶ（全"+MODELS.length+"機種）";
+  document.getElementById("search").value="";filterGen="すべて";
+  renderFilters();renderList();
+  document.getElementById("overlay").className="overlay open";
+}
+function closePicker(){document.getElementById("overlay").className="overlay";}
+document.getElementById("closeBtn").addEventListener("click",closePicker);
+document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closePicker();});
+document.getElementById("search").addEventListener("input",renderList);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePicker();});
+
+function setCategory(cat){
+  CAT=cat;
+  MODELS=DATA[cat].models; ROWS=DATA[cat].rows; GENS=DATA[cat].gens; selected=DATA[cat].selected;
+  document.getElementById("tabIphone").setAttribute("aria-pressed",cat==="iphone");
+  document.getElementById("tabIpad").setAttribute("aria-pressed",cat==="ipad");
+  document.getElementById("lead").innerHTML=DATA[cat].lead;
+  document.getElementById("sizeNote").textContent=DATA[cat].sizeNote;
+  render();
+}
+document.getElementById("tabIphone").addEventListener("click",function(){setCategory("iphone");});
+document.getElementById("tabIpad").addEventListener("click",function(){setCategory("ipad");});
+
+setCategory("iphone");
+</script>
+</body>
+</html>
